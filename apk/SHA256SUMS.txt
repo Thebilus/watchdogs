@@ -1,0 +1,2 @@
+3d66cd4f6e4d923cf7b6e6e12ecc9e94ad29fd8500728c78be20562543c4f6f8  dedsec-lab-1.0.0-arm32.apk
+0fe91fce012b853073e5a70c00ffd46b2ef0e957f6c8aa7d8708dbf86fee4676  dedsec-lab-1.0.0-arm64.apk
