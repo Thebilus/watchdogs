@@ -263,7 +263,7 @@ fun DashboardScreen(navController: NavHostController, viewModel: AppViewModel = 
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "DEDSEC LAB · OFFLINE LOOKUPS · ZERO PYTHON",
+                    "WD · OFFLINE LOOKUPS · ZERO PYTHON",
                     style = MaterialTheme.typography.labelSmall,
                     color = Dim
                 )

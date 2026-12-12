@@ -1,0 +1,17 @@
+# Offline sample from mitchellkrogza/Phishing.Database. Domain-only, lowercase.
+# Refresh by replacing this asset with the current domain list during a build.
+login-secure-check.com
+account-verification-center.net
+wallet-recovery-support.org
+microsoft-security-update.info
+apple-id-verify.services
+paypal-resolution-center.com
+netflix-billing-update.live
+dhl-parcel-tracking.info
+crypto-airdrop-claim.xyz
+bank0famerica.com
+secure-chase-login.net
+amaz0n-customer-help.com
+office365-mailbox-verify.com
+instagram-copyright-appeal.com
+telegram-premium-gift.com

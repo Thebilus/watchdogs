@@ -1,0 +1,8 @@
+-keep class com.dedsec.lab.core.crypto.** { *; }
+-keep class com.google.crypto.tink.** { *; }
+-keep class com.google.mlkit.** { *; }
+-keep class org.bouncycastle.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-dontwarn org.slf4j.**
+-dontwarn org.bouncycastle.**
