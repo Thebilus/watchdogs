@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A curated catalog of OSINT and ctOS-inspired tools, with external links only."
+    />
+    <title>OSINT &amp; ctOS Toolkit</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306090d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2337e6ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%2337e6ff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#toolkit">Skip to the toolkit</a>
+
+    <div class="app">
+      <header class="masthead">
+        <p class="eyebrow">watchdogs / resources</p>
+        <h1>OSINT &amp; ctOS Toolkit</h1>
+        <p class="lede">
+          A curated index of ctOS-inspired projects, OSINT collections, camera
+          directories and people-search tools. Every entry is metadata and an
+          external link.
+        </p>
+      </header>
+
+      <main id="toolkit" tabindex="-1">
+        <section
+          id="notice"
+          class="notice"
+          aria-labelledby="notice-title"
+          hidden
+        >
+          <div class="notice__text">
+            <h2 id="notice-title">Use these tools lawfully</h2>
+            <p>
+              These tools are for lawful, authorized and ethical research. You
+              are responsible for complying with applicable law and with each
+              site's terms of service.
+            </p>
+          </div>
+          <button id="notice-dismiss" class="notice__dismiss" type="button">
+            Dismiss notice
+          </button>
+        </section>
+
+        <section class="controls" aria-label="Search, filters and sorting">
+          <div class="field search-field">
+            <label for="search">Search resources</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Name, author, tag or description"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+
+          <fieldset class="filter-group">
+            <legend>Subcategory</legend>
+            <div id="subcategory-filters" class="chips"></div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Tags</legend>
+            <div id="tag-filters" class="chips"></div>
+          </fieldset>
+
+          <div class="field sort-field">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="name-asc">Name, A to Z</option>
+              <option value="name-desc">Name, Z to A</option>
+              <option value="author-asc">Author, A to Z</option>
+              <option value="type-asc">Type</option>
+              <option value="status-asc">Status</option>
+              <option value="verified-desc">Last verified, newest</option>
+            </select>
+          </div>
+        </section>
+
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+
+        <div id="groups" class="groups"></div>
+
+        <p id="empty" class="empty" hidden>
+          No resources match your filters.
+          <button id="reset-filters" type="button">Reset filters</button>
+        </p>
+
+        <p class="disclaimer">
+          The app stores metadata only. It does not scrape, proxy, mirror, cache
+          or embed content from these sites. Links open in a new tab.
+        </p>
+      </main>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>

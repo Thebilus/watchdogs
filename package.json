@@ -1,0 +1,11 @@
+{
+  "name": "watchdogs-osint-toolkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OSINT & ctOS resource catalog for the watchdogs app",
+  "scripts": {
+    "dev": "python3 -m http.server 3001",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
