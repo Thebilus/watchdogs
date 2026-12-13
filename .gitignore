@@ -2,3 +2,7 @@ shots/
 build/
 android/assets/
 wd.apk.idsig
+# signing keys stay on the build machine, never in the repo
+*.keystore
+*.jks
+*.p12

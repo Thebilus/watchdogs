@@ -36,9 +36,10 @@ None. The app uses the browser platform and Node's built-in test runner only.
 
 ## Licences of this app
 
-The app code is original work. The demo signing keystore
-(`android/wd-demo.keystore`, password `wd-demo-pass`) is not a secret and must
-be replaced before any public release.
+The app code is original work. No signing key is in the repo. The build makes a
+private key on the build machine at `~/.wd-android/wd-release.keystore` and
+ignores that file. Each machine signs with its own key, so keep the key and its
+password file if you want to update an installed app.
 
 ## Update procedure
 
