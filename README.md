@@ -68,9 +68,12 @@ Install:
 adb install -r wd.apk
 ```
 
-The APK is signed with `android/wd-demo.keystore` (password `wd-demo-pass`), a
-demo key. Replace it before a public release. The build was not tried on a
-phone here; only the APK contents, signature and bundled page were checked.
+The build makes its own signing key on first run, at
+`~/.wd-android/wd-release.keystore`, with a random password in
+`~/.wd-android/wd-release.pass`. The key stays out of the repo. Back up both
+files: a new key cannot update the installed app. Set `WD_KEYSTORE` to use a
+key in another folder. The build was not tried on a phone here; only the APK
+contents, signature and bundled page were checked.
 
 ## Structure
 
@@ -82,6 +85,6 @@ phone here; only the APK contents, signature and bundled page were checked.
 - `src/ui/` — MatrixBackground, ScrambleText, GlitchText, ScanlineOverlay, HudPanel
 - `src/tools/` — adapter, registry, tool modules and the hub UI
 - `tests/` — catalog and tool adapter tests
-- `android/` — manifest, activity, resources, icon, demo keystore
+- `android/` — manifest, activity, resources, icon
 - `scripts/` — offline asset bundler and APK build
 - `THIRD-PARTY-LICENSES.md` — audit table, licences, pinned commits
