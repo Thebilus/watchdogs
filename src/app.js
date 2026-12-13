@@ -3,6 +3,17 @@ import {
   SUBCATEGORIES,
   resources,
 } from "./data/resources.js";
+import { mountToolsHub } from "./tools/hub.js";
+import { MatrixBackground } from "./ui/matrix-background.js";
+import {
+  BootSequence,
+  GlitchText,
+  HudPanel,
+  ScanlineOverlay,
+  ScrambleText,
+  setupPointerGlow,
+  startClock,
+} from "./ui/effects.js";
 
 const NOTICE_KEY = "osint-toolkit.notice-dismissed";
 const SORT_OPTIONS = [
@@ -33,6 +44,9 @@ const state = {
   sort: "name-asc",
 };
 
+let lastScrambledSub = null;
+let wipeTimer = 0;
+
 const nodes = {
   notice: document.getElementById("notice"),
   noticeDismiss: document.getElementById("notice-dismiss"),
@@ -44,6 +58,9 @@ const nodes = {
   resultCount: document.getElementById("result-count"),
   empty: document.getElementById("empty"),
   reset: document.getElementById("reset-filters"),
+  boot: document.getElementById("boot"),
+  brandTitle: document.getElementById("brand-title"),
+  matrix: document.getElementById("matrix"),
 };
 
 const escapeHtml = (value) =>
@@ -230,6 +247,10 @@ function renderCard(entry) {
   return `
     <li>
       <article class="card ${entry.status === "needs-review" ? "card--needs-review" : ""}">
+        <div class="card__meta" aria-hidden="true">
+          <span>ID // ${escapeHtml(entry.id.toUpperCase())}</span>
+          <span class="dot${entry.status === "active" ? " dot--live" : ""}"></span>
+        </div>
         <div class="card__top">
           <div>
             <h3 class="card__title">${escapeHtml(entry.name)}</h3>
@@ -254,7 +275,7 @@ function renderCard(entry) {
 }
 
 function renderGroups(entries) {
-  const sections = SUBCATEGORIES.map((category) => {
+  const sections = SUBCATEGORIES.map((category, index) => {
     if (state.sub !== "all" && state.sub !== category.id) return "";
 
     const items = sortEntries(
@@ -263,8 +284,14 @@ function renderGroups(entries) {
 
     if (items.length === 0) return "";
 
+    const sectionNumber = String(index + 1).padStart(2, "0");
+
     return `
       <section class="group" aria-labelledby="group-${category.id}">
+        <div class="group__strip" aria-hidden="true">
+          <span>SECTION ${sectionNumber} // NODE INDEX</span>
+          <span>${items.length} ${items.length === 1 ? "NODE" : "NODES"} // STATUS READOUT</span>
+        </div>
         <div class="group__head">
           <h2 id="group-${category.id}">${escapeHtml(category.label)}</h2>
           <span class="chip__count">${items.length}</span>
@@ -275,6 +302,23 @@ function renderGroups(entries) {
   }).join("");
 
   nodes.groups.innerHTML = sections;
+
+  if (state.sub !== lastScrambledSub) {
+    nodes.groups.querySelectorAll(".group__head h2").forEach((heading) => {
+      ScrambleText.run(heading);
+    });
+    lastScrambledSub = state.sub;
+  }
+}
+
+function playWipe() {
+  nodes.groups.classList.remove("is-wiping");
+  void nodes.groups.offsetWidth;
+  nodes.groups.classList.add("is-wiping");
+  window.clearTimeout(wipeTimer);
+  wipeTimer = window.setTimeout(() => {
+    nodes.groups.classList.remove("is-wiping");
+  }, 420);
 }
 
 function render() {
@@ -302,8 +346,10 @@ function render() {
 }
 
 function setFilter(patch) {
+  const visualChange = Object.keys(patch).some((key) => key !== "q");
   Object.assign(state, patch);
   render();
+  if (visualChange) playWipe();
 }
 
 function focusFilter(container, attribute, value) {
@@ -367,3 +413,20 @@ nodes.notice.hidden = noticeDismissed;
 
 readParams();
 render();
+
+/* Presentation layer only. App state, data and filters are untouched. */
+mountToolsHub();
+HudPanel.mountAll();
+ScanlineOverlay.mount();
+GlitchText.bindHover(document);
+startClock();
+setupPointerGlow();
+new MatrixBackground(nodes.matrix).start();
+
+const boot = new BootSequence(nodes.boot, {
+  onFinish: () => {
+    ScrambleText.run(nodes.brandTitle);
+    GlitchText.flicker(nodes.brandTitle);
+  },
+});
+boot.start();

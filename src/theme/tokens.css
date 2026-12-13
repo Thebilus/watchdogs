@@ -1,0 +1,225 @@
+/**
+ * WD // global theme tokens
+ *
+ * Strictly monochrome. Every colour in the app comes from this file.
+ * No hue is defined here: only black, white and neutral greys.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --wd-black: #000000;
+  --wd-ink: #0a0a0a;
+  --wd-surface: #111111;
+  --wd-surface-raised: #1a1a1a;
+  --wd-line: #2a2a2a;
+  --wd-line-mid: #4a4a4a;
+  --wd-line-strong: #8a8a8a;
+  --wd-text-dim: #9a9a9a;
+  --wd-text-faint: #6e6e6e;
+  --wd-text: #ffffff;
+
+  /* Translucent layers (still monochrome) */
+  --wd-panel: rgba(10, 10, 10, 0.86);
+  --wd-veil: rgba(0, 0, 0, 0.72);
+  --wd-hairline: rgba(255, 255, 255, 0.08);
+  --wd-glow: rgba(255, 255, 255, 0.16);
+
+  /* Type */
+  --wd-font-display: "Rajdhani", "Barlow Condensed", "Segoe UI", system-ui, sans-serif;
+  --wd-font-mono: "Share Tech Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  /* Spacing scale */
+  --wd-space-1: 0.25rem;
+  --wd-space-2: 0.5rem;
+  --wd-space-3: 0.75rem;
+  --wd-space-4: 1rem;
+  --wd-space-5: 1.5rem;
+  --wd-space-6: 2rem;
+  --wd-space-7: 3rem;
+
+  /* Geometry */
+  --wd-radius: 0px;
+  --wd-chamfer: 8px;
+  --wd-border: 1px solid var(--wd-line);
+
+  /* Motion */
+  --wd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wd-ease-step: steps(3, end);
+  --wd-dur-fast: 150ms;
+  --wd-dur: 240ms;
+  --wd-dur-slow: 400ms;
+
+  /* Layers */
+  --wd-z-matrix: 0;
+  --wd-z-fx: 1;
+  --wd-z-app: 2;
+  --wd-z-splash: 60;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes wd-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wd-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes wd-flicker {
+  0% {
+    opacity: 1;
+  }
+  8% {
+    opacity: 0.3;
+  }
+  14% {
+    opacity: 1;
+  }
+  21% {
+    opacity: 0.55;
+  }
+  26% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Grayscale slice displacement. No colour channels are used. */
+@keyframes wd-slice {
+  0% {
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  12% {
+    transform: translate3d(-3px, 0, 0);
+    clip-path: inset(18% 0 62% 0);
+  }
+  22% {
+    transform: translate3d(4px, 0, 0);
+    clip-path: inset(54% 0 28% 0);
+  }
+  34% {
+    transform: translate3d(-2px, 0, 0);
+    clip-path: inset(8% 0 74% 0);
+  }
+  48% {
+    transform: translate3d(2px, 0, 0);
+    clip-path: inset(72% 0 6% 0);
+  }
+  62% {
+    transform: translate3d(-1px, 0, 0);
+    clip-path: inset(32% 0 44% 0);
+  }
+  78% {
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes wd-scan {
+  0% {
+    transform: translate3d(0, -110vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+@keyframes wd-beam {
+  0%,
+  100% {
+    transform: translate3d(-30%, -20%, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.5;
+  }
+  65% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(30%, 20%, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes wd-wipe {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+  }
+  35% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes wd-line-in {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wd-boot-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wd-boot-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wd-tick {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
